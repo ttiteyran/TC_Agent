@@ -1,0 +1,16 @@
+# Application Bootstrap Configuration
+# This file is loaded before application.yml or application-{profile}.yml
+
+spring:
+  application:
+    name: tc-agent
+
+# Spring Cloud configuration will be applied conditionally
+# if the dependencies are available on the classpath
+# and discovery is enabled in the application properties
+
+# This configuration is loaded before application.yml or application-{profile}.yml
+# It sets up the basics for Spring Cloud service discovery
+
+# Note: Spring Cloud configuration has been removed as we're using
+# a simpler discovery approach that doesn't require Spring Cloud 

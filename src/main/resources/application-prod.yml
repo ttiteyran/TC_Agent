@@ -1,0 +1,62 @@
+# Production profile configuration
+
+# Server settings
+server:
+  port: 8090
+
+# Spring settings
+spring:
+  application:
+    name: tc-agent
+  main:
+    banner-mode: "off"
+
+# Agent settings
+agent:
+  metrics:
+    collection-interval: 60000  # 1 minute in production
+    batch-size: 200  # Larger batch size for production
+  network:
+    collect-wan-ip: true
+  management-server:
+    protocol: http
+    host: localhost
+    port: 8080
+    url: http://localhost:8080
+    endpoint: /api/metrics
+    health-endpoint: /actuator/health
+    health-check-enabled: false
+    health-check-interval: 60000
+    load-balancing-enabled: false  # Disabled for now, can be enabled when using multiple servers
+    discovery:
+      enabled: false  # Disabled for now, all discovery features preserved in code for future use
+      service-name: tc-management
+      srv-lookup-enabled: false
+      srv-domain: ""
+      refresh-interval: 180000
+  registration:
+    rdp-port: 3389  # RDP port for VM registration (can be overridden for production)
+  development-mode:
+    enabled: false
+  retry:
+    max-attempts: 5
+    initial-interval: 5000
+    multiplier: 1.5
+  session-tracking:
+    enabled: true  # Enable session tracking in production
+    report-interval: 60000  # Report active sessions every 60 seconds
+    endpoint: /api/agent/sessions  # Session reporting endpoint
+
+# Logging configuration
+logging:
+  level:
+    root: INFO
+    com.tcagent: INFO
+    com.tcagent.config: DEBUG  # More detailed logging for configuration classes
+  file:
+    name: ./logs/tc-agent.log
+    max-size: 50MB
+    max-history: 30
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n" 

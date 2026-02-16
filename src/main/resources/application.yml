@@ -1,0 +1,139 @@
+server:
+  port: 8090  # Using non-default port as this is an agent
+
+spring:
+  application:
+    name: tc-agent
+  main:
+    banner-mode: console
+    allow-bean-definition-overriding: false  # Explicitly disallow bean overriding for safety
+    cloud-platform: none  # Disable Spring Cloud platform detection
+  profiles:
+    active: prod  # Default profile is dev, change to prod for production
+  # Disable all Spring Cloud Discovery functionality
+  cloud:
+    discovery:
+      enabled: false
+      client:
+        simple:
+          instances: {}
+        health-indicator:
+          enabled: false
+    loadbalancer:
+      enabled: false
+    service-registry:
+      auto-registration:
+        enabled: false
+
+# Explicitly disable Eureka client everywhere
+eureka:
+  client:
+    enabled: false
+    register-with-eureka: false
+    fetch-registry: false
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+agent:
+  metrics:
+    collection-interval: 30000  # Metrics collection interval in milliseconds
+    batch-size: 100  # Number of metrics to batch before sending
+  network:
+    wan-ip-service-url: https://api.ipify.org  # Service to determine WAN/Public IP
+    collect-wan-ip: true  # Whether to collect WAN IP (may require internet access)
+  management-server:
+    url: http://localhost:8080  # Default management server URL, should be configured during deployment
+    endpoint: /api/metrics  # Metrics endpoint
+    protocol: http  # Protocol (http or https)
+    host: localhost  # Default host if URL not specified
+    port: 8080  # Default port if URL not specified
+    health-endpoint: /actuator/health  # Health check endpoint
+    health-check-enabled: false  # Whether to perform health checks
+    health-check-interval: 60000  # Health check interval in milliseconds (1 minute)
+    load-balancing-enabled: false  # Whether to use load balancing if multiple servers are discovered
+    discovery:
+      enabled: false  # Service discovery is currently disabled in all profiles
+      service-name: tc-management  # Service name for discovery (not used currently)
+      srv-lookup-enabled: false  # Whether to use DNS SRV records for discovery
+      srv-domain: ""  # Domain suffix for SRV records (e.g., example.com)
+      refresh-interval: 300000  # How often to refresh the server list (5 minutes)
+  registration:
+    endpoint: /api/agent/register  # Registration endpoint
+    retry-max-attempts: 5  # Maximum number of retry attempts
+    retry-initial-delay: 1000  # Initial delay between retries in milliseconds
+    retry-multiplier: 2.0  # Multiplier for exponential backoff
+    rdp-port: 3389  # RDP port for VM registration
+  development-mode: 
+    enabled: true  # When true, metrics are only stored as files, not sent to server
+  retry:
+    max-attempts: 3
+    initial-interval: 1000
+    multiplier: 2.0
+  rdp-events:
+    enabled: true  # Enable RDP login event processing
+    process-failed-logins: false  # Whether to process failed login attempts
+    default-variable-name: REMOTECLIENT_MAC  # Default environment variable name
+    script-timeout-seconds: 30  # Timeout for PowerShell script execution
+    async-processing: false  # Whether to process events asynchronously
+    enable-test-endpoint: true  # Enable test endpoint for development/testing
+  session-tracking:
+    enabled: true  # Enable session tracking and reporting to management server
+    report-interval: 60000  # How often to report active sessions in milliseconds (60 seconds)
+    endpoint: /api/agent/sessions  # Session reporting endpoint on management server
+
+# Profile-specific configurations
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+      
+agent:
+  management-server:
+    url: http://localhost:8080  # Production URL, should be overridden by env vars
+    protocol: http  # Use HTTPS in production
+    port: 8080  # Higher port for production
+    health-check-enabled: false
+    load-balancing-enabled: false  # Load balancing disabled until service discovery is implemented
+    discovery:
+      enabled: false  # Service discovery is not implemented yet
+      refresh-interval: 180000  # Refresh server list every 3 minutes
+  development-mode:
+    enabled: false  # Disable development mode in production
+
+logging:
+  level:
+    root: INFO
+    com.tcagent: INFO
+    com.tcagent.config: DEBUG  # More detailed logging for configuration classes
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+      
+agent:
+  development-mode:
+    enabled: true  # Enable development mode in dev profile
+  rdp-events:
+    enable-test-endpoint: true  # Enable test endpoint in development mode
+  
+logging:
+  level:
+    root: INFO
+    com.tcagent: DEBUG
+    com.tcagent.config: DEBUG  # More detailed logging for configuration classes
+    org.springframework.scheduling: INFO
+    # Disable noisy Eureka client logs
+    com.netflix.discovery: OFF
+    com.netflix.eureka: OFF
+  file:
+    name: ./logs/tc-agent.log
+    max-size: 10MB
+    max-history: 7
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n" 

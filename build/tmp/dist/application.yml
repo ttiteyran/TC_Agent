@@ -1,0 +1,52 @@
+# TC Agent - Production Configuration
+# This external configuration file OVERRIDES the settings inside the JAR
+# Edit this file to configure your production environment
+
+server:
+  port: 8090  # Port the agent will listen on
+
+spring:
+  application:
+    name: tc-agent
+  profiles:
+    active: prod  # Set to prod for production environments
+
+agent:
+  metrics:
+    collection-interval: 30000  # Metrics collection interval in milliseconds
+    batch-size: 100  # Number of metrics to batch before sending
+  network:
+    wan-ip-service-url: https://api.ipify.org  # Service to determine WAN/Public IP
+    collect-wan-ip: true  # Whether to collect WAN IP
+  management-server:
+    # IMPORTANT: Replace with your actual management server URL
+    url: https://management-server:8443
+    protocol: https  # Protocol (http or https)
+    port: 8443  # Management server port
+    health-check-enabled: true
+    health-check-interval: 60000  # Health check interval in milliseconds
+
+  development-mode:
+    enabled: false  # Set to false for production use
+  retry:
+    max-attempts: 3
+    initial-interval: 1000
+    multiplier: 2.0
+  session-tracking:
+    enabled: true  # Enable session tracking for license enforcement
+    report-interval: 60000  # Report active sessions every 60 seconds
+    endpoint: /api/agent/sessions  # Session reporting endpoint
+
+logging:
+  level:
+    root: INFO
+    com.tcagent: INFO
+  file:
+    name: ./logs/tc-agent.log
+    max-size: 10MB
+    max-history: 7
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# For more detailed configuration options, refer to the documentation 

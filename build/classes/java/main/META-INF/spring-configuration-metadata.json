@@ -1,0 +1,288 @@
+{
+  "groups": [
+    {
+      "name": "agent",
+      "type": "com.tcagent.config.AgentProperties",
+      "sourceType": "com.tcagent.config.AgentProperties"
+    },
+    {
+      "name": "agent.development-mode",
+      "type": "com.tcagent.config.AgentProperties$DevelopmentMode",
+      "sourceType": "com.tcagent.config.AgentProperties",
+      "sourceMethod": "getDevelopmentMode()"
+    },
+    {
+      "name": "agent.management-server",
+      "type": "com.tcagent.config.AgentProperties$ManagementServer",
+      "sourceType": "com.tcagent.config.AgentProperties",
+      "sourceMethod": "getManagementServer()"
+    },
+    {
+      "name": "agent.management-server.discovery",
+      "type": "com.tcagent.config.AgentProperties$ManagementServer$Discovery",
+      "sourceType": "com.tcagent.config.AgentProperties$ManagementServer",
+      "sourceMethod": "getDiscovery()"
+    },
+    {
+      "name": "agent.metrics",
+      "type": "com.tcagent.config.AgentProperties$Metrics",
+      "sourceType": "com.tcagent.config.AgentProperties",
+      "sourceMethod": "getMetrics()"
+    },
+    {
+      "name": "agent.network",
+      "type": "com.tcagent.config.AgentProperties$Network",
+      "sourceType": "com.tcagent.config.AgentProperties",
+      "sourceMethod": "getNetwork()"
+    },
+    {
+      "name": "agent.rdp-events",
+      "type": "com.tcagent.config.AgentProperties$RdpEvents",
+      "sourceType": "com.tcagent.config.AgentProperties",
+      "sourceMethod": "getRdpEvents()"
+    },
+    {
+      "name": "agent.registration",
+      "type": "com.tcagent.config.AgentProperties$Registration",
+      "sourceType": "com.tcagent.config.AgentProperties",
+      "sourceMethod": "getRegistration()"
+    },
+    {
+      "name": "agent.retry",
+      "type": "com.tcagent.config.AgentProperties$Retry",
+      "sourceType": "com.tcagent.config.AgentProperties",
+      "sourceMethod": "getRetry()"
+    },
+    {
+      "name": "agent.session-tracking",
+      "type": "com.tcagent.config.AgentProperties$SessionTracking",
+      "sourceType": "com.tcagent.config.AgentProperties",
+      "sourceMethod": "getSessionTracking()"
+    }
+  ],
+  "properties": [
+    {
+      "name": "agent.development-mode.enabled",
+      "type": "java.lang.Boolean",
+      "sourceType": "com.tcagent.config.AgentProperties$DevelopmentMode",
+      "defaultValue": false
+    },
+    {
+      "name": "agent.management-server.auth-token",
+      "type": "java.lang.String",
+      "sourceType": "com.tcagent.config.AgentProperties$ManagementServer",
+      "defaultValue": ""
+    },
+    {
+      "name": "agent.management-server.discovery.enabled",
+      "type": "java.lang.Boolean",
+      "sourceType": "com.tcagent.config.AgentProperties$ManagementServer$Discovery",
+      "defaultValue": false
+    },
+    {
+      "name": "agent.management-server.discovery.refresh-interval",
+      "type": "java.lang.Long",
+      "sourceType": "com.tcagent.config.AgentProperties$ManagementServer$Discovery",
+      "defaultValue": 300000
+    },
+    {
+      "name": "agent.management-server.discovery.service-name",
+      "type": "java.lang.String",
+      "sourceType": "com.tcagent.config.AgentProperties$ManagementServer$Discovery",
+      "defaultValue": "tc-management"
+    },
+    {
+      "name": "agent.management-server.discovery.srv-domain",
+      "type": "java.lang.String",
+      "sourceType": "com.tcagent.config.AgentProperties$ManagementServer$Discovery",
+      "defaultValue": ""
+    },
+    {
+      "name": "agent.management-server.discovery.srv-lookup-enabled",
+      "type": "java.lang.Boolean",
+      "sourceType": "com.tcagent.config.AgentProperties$ManagementServer$Discovery",
+      "defaultValue": false
+    },
+    {
+      "name": "agent.management-server.endpoint",
+      "type": "java.lang.String",
+      "sourceType": "com.tcagent.config.AgentProperties$ManagementServer",
+      "defaultValue": "\/api\/metrics"
+    },
+    {
+      "name": "agent.management-server.health-check-enabled",
+      "type": "java.lang.Boolean",
+      "sourceType": "com.tcagent.config.AgentProperties$ManagementServer",
+      "defaultValue": true
+    },
+    {
+      "name": "agent.management-server.health-check-interval",
+      "type": "java.lang.Long",
+      "sourceType": "com.tcagent.config.AgentProperties$ManagementServer",
+      "defaultValue": 60000
+    },
+    {
+      "name": "agent.management-server.health-endpoint",
+      "type": "java.lang.String",
+      "sourceType": "com.tcagent.config.AgentProperties$ManagementServer",
+      "defaultValue": "\/actuator\/health"
+    },
+    {
+      "name": "agent.management-server.host",
+      "type": "java.lang.String",
+      "sourceType": "com.tcagent.config.AgentProperties$ManagementServer",
+      "defaultValue": "localhost"
+    },
+    {
+      "name": "agent.management-server.load-balancing-enabled",
+      "type": "java.lang.Boolean",
+      "sourceType": "com.tcagent.config.AgentProperties$ManagementServer",
+      "defaultValue": false
+    },
+    {
+      "name": "agent.management-server.port",
+      "type": "java.lang.Integer",
+      "sourceType": "com.tcagent.config.AgentProperties$ManagementServer",
+      "defaultValue": 8080
+    },
+    {
+      "name": "agent.management-server.protocol",
+      "type": "java.lang.String",
+      "sourceType": "com.tcagent.config.AgentProperties$ManagementServer",
+      "defaultValue": "http"
+    },
+    {
+      "name": "agent.management-server.url",
+      "type": "java.lang.String",
+      "sourceType": "com.tcagent.config.AgentProperties$ManagementServer",
+      "defaultValue": "http:\/\/localhost:8080"
+    },
+    {
+      "name": "agent.metrics.batch-size",
+      "type": "java.lang.Integer",
+      "sourceType": "com.tcagent.config.AgentProperties$Metrics",
+      "defaultValue": 100
+    },
+    {
+      "name": "agent.metrics.collection-interval",
+      "type": "java.lang.Long",
+      "sourceType": "com.tcagent.config.AgentProperties$Metrics",
+      "defaultValue": 30000
+    },
+    {
+      "name": "agent.network.collect-wan-ip",
+      "type": "java.lang.Boolean",
+      "sourceType": "com.tcagent.config.AgentProperties$Network",
+      "defaultValue": true
+    },
+    {
+      "name": "agent.network.wan-ip-service-url",
+      "type": "java.lang.String",
+      "sourceType": "com.tcagent.config.AgentProperties$Network",
+      "defaultValue": "https:\/\/api.ipify.org"
+    },
+    {
+      "name": "agent.rdp-events.async-processing",
+      "type": "java.lang.Boolean",
+      "sourceType": "com.tcagent.config.AgentProperties$RdpEvents",
+      "defaultValue": false
+    },
+    {
+      "name": "agent.rdp-events.default-variable-name",
+      "type": "java.lang.String",
+      "sourceType": "com.tcagent.config.AgentProperties$RdpEvents",
+      "defaultValue": "REMOTECLIENT_MAC"
+    },
+    {
+      "name": "agent.rdp-events.enable-test-endpoint",
+      "type": "java.lang.Boolean",
+      "sourceType": "com.tcagent.config.AgentProperties$RdpEvents",
+      "defaultValue": false
+    },
+    {
+      "name": "agent.rdp-events.enabled",
+      "type": "java.lang.Boolean",
+      "sourceType": "com.tcagent.config.AgentProperties$RdpEvents",
+      "defaultValue": true
+    },
+    {
+      "name": "agent.rdp-events.process-failed-logins",
+      "type": "java.lang.Boolean",
+      "sourceType": "com.tcagent.config.AgentProperties$RdpEvents",
+      "defaultValue": false
+    },
+    {
+      "name": "agent.rdp-events.script-timeout-seconds",
+      "type": "java.lang.Integer",
+      "sourceType": "com.tcagent.config.AgentProperties$RdpEvents",
+      "defaultValue": 30
+    },
+    {
+      "name": "agent.registration.endpoint",
+      "type": "java.lang.String",
+      "sourceType": "com.tcagent.config.AgentProperties$Registration",
+      "defaultValue": "\/api\/agent\/register"
+    },
+    {
+      "name": "agent.registration.rdp-port",
+      "type": "java.lang.Integer",
+      "sourceType": "com.tcagent.config.AgentProperties$Registration",
+      "defaultValue": 3389
+    },
+    {
+      "name": "agent.registration.retry-initial-delay",
+      "type": "java.lang.Long",
+      "sourceType": "com.tcagent.config.AgentProperties$Registration",
+      "defaultValue": 1000
+    },
+    {
+      "name": "agent.registration.retry-max-attempts",
+      "type": "java.lang.Integer",
+      "sourceType": "com.tcagent.config.AgentProperties$Registration",
+      "defaultValue": 5
+    },
+    {
+      "name": "agent.registration.retry-multiplier",
+      "type": "java.lang.Double",
+      "sourceType": "com.tcagent.config.AgentProperties$Registration",
+      "defaultValue": 2
+    },
+    {
+      "name": "agent.retry.initial-interval",
+      "type": "java.lang.Long",
+      "sourceType": "com.tcagent.config.AgentProperties$Retry",
+      "defaultValue": 1000
+    },
+    {
+      "name": "agent.retry.max-attempts",
+      "type": "java.lang.Integer",
+      "sourceType": "com.tcagent.config.AgentProperties$Retry",
+      "defaultValue": 3
+    },
+    {
+      "name": "agent.retry.multiplier",
+      "type": "java.lang.Double",
+      "sourceType": "com.tcagent.config.AgentProperties$Retry",
+      "defaultValue": 2
+    },
+    {
+      "name": "agent.session-tracking.enabled",
+      "type": "java.lang.Boolean",
+      "sourceType": "com.tcagent.config.AgentProperties$SessionTracking",
+      "defaultValue": true
+    },
+    {
+      "name": "agent.session-tracking.endpoint",
+      "type": "java.lang.String",
+      "sourceType": "com.tcagent.config.AgentProperties$SessionTracking",
+      "defaultValue": "\/api\/agent\/sessions"
+    },
+    {
+      "name": "agent.session-tracking.report-interval",
+      "type": "java.lang.Long",
+      "sourceType": "com.tcagent.config.AgentProperties$SessionTracking",
+      "defaultValue": 60000
+    }
+  ],
+  "hints": []
+}
